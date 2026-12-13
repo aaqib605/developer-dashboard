@@ -1200,3 +1200,259 @@ a {
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   COMMIT 6: RESPONSIVE REFINEMENT
+
+   Keep this block after commits 1–5.
+   Later rules refine earlier layouts through the cascade.
+   ========================================================= */
+
+/* Shared spacing grows smoothly within sensible limits. */
+:root {
+  --page-gutter: clamp(16px, 2.5vw, 40px);
+  --card-gutter: clamp(20px, 2vw, 28px);
+  --layout-gap: clamp(16px, 2vw, 24px);
+}
+
+/* Align the header and page content to consistent edges. */
+.topbar {
+  padding-inline: var(--page-gutter);
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1280px;
+  padding: var(--page-gutter);
+}
+
+/* Allow children to shrink instead of widening their containers. */
+.page-heading > *,
+.section-heading > *,
+.stats-heading > *,
+.topbar > *,
+.footer > *,
+.activity-content {
+  min-width: 0;
+}
+
+/* Wrap unusually long text instead of creating horizontal overflow. */
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content p,
+.project-tags li,
+.tool-tags li,
+.skill-heading label,
+.form-field label,
+.project-details summary {
+  overflow-wrap: anywhere;
+}
+
+/*
+  Keep sidebar items at their natural height.
+  The existing overflow-y:auto provides scrolling in short windows.
+*/
+.sidebar > * {
+  flex-shrink: 0;
+}
+
+/* WIDE-SCREEN DEFAULTS */
+
+/* Reset the layouts here before applying the breakpoints below. */
+.hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--layout-gap);
+  padding: clamp(24px, 3vw, 44px);
+}
+
+.hero-art {
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+.hero-actions {
+  flex-direction: row;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.stat-card,
+.project-body,
+.detail-panel {
+  padding: var(--card-gutter);
+}
+
+.project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.skills-activity-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--layout-gap);
+}
+
+.contact {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 3vw, 40px);
+  padding: clamp(24px, 3vw, 40px);
+}
+
+.form-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* MEDIUM SCREENS */
+
+/*
+  The sidebar leaves less space for paired panels.
+  Stack the larger sections and reduce the card columns.
+*/
+@media (max-width: 1200px) {
+  .hero,
+  .skills-activity-grid,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid,
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+  Narrow the sidebar only while it remains beside the workspace.
+  The workspace offset uses the same variable automatically.
+*/
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root {
+    --sidebar-width: 200px;
+  }
+
+  .sidebar {
+    padding-inline: 16px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: 1.3rem;
+  }
+
+  .profile {
+    gap: 8px;
+  }
+
+  .profile-name,
+  .profile-role {
+    font-size: 0.875rem;
+  }
+}
+
+/* Give projects a full row while the sidebar still takes up space. */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MOBILE SHELL */
+
+/* Move navigation above the content, back into normal document flow. */
+@media (max-width: 760px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    padding: 20px var(--page-gutter);
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .navigation a {
+    padding: 10px 12px;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .page-heading,
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .hero h2 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .code-window {
+    transform: none;
+  }
+
+  .hero-art {
+    padding-inline: 0;
+  }
+}
+
+/*
+  At 601–760px the sidebar is gone, so two project columns fit again.
+  The max-width:1200px rule above already supplies those columns.
+*/
+
+/* SMALL SCREENS */
+
+@media (max-width: 600px) {
+  .project-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions,
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* NARROW SCREENS */
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero,
+  .contact {
+    padding: 20px;
+  }
+
+  .code-content {
+    padding: 16px 12px;
+    font-size: 0.8125rem;
+  }
+
+  .activity-item {
+    gap: 10px;
+  }
+}
