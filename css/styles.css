@@ -1456,3 +1456,220 @@ a {
     gap: 10px;
   }
 }
+
+/* =========================================================
+   COMMIT 7: POLISH, ACCESSIBILITY, AND PRINT
+   Keep this final layer after all responsive rules.
+   ========================================================= */
+
+/* ACCESSIBILITY REFINEMENTS */
+
+/* Stronger boundaries make form controls easier to distinguish. */
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  border-color: #797386;
+}
+
+/* Keep keyboard focus obvious across interactive components. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Keep the skip-link destination's outline inside the main area. */
+.main-content:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Preserve native summary behavior with a generous activation area. */
+.project-details summary {
+  min-height: 48px;
+}
+
+/* These sections do not have the shared .panel class. */
+.projects:target,
+.statistics:target {
+  outline: 1px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--radius);
+}
+
+/* MOTION */
+
+/*
+  Enable motion only when the user has not requested reduced motion.
+  Essential content remains visible without animations.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .button {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .project-card {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .navigation a {
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  /* Animate only the decorative artwork, once. */
+  .hero-art {
+    animation: artwork-enter 600ms ease-out both;
+  }
+}
+
+@keyframes artwork-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Decorative hover effects for inputs that support real hovering. */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    box-shadow: 0 12px 28px rgb(0 0 0 / 18%);
+  }
+}
+
+/* Button movement additionally respects reduced-motion preferences. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Explicit reduced-motion behavior. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-art,
+  .button,
+  .project-card,
+  .navigation a {
+    animation: none;
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
+
+/* SYSTEM HIGH-CONTRAST SUPPORT */
+
+/*
+  Respect the user's system palette.
+  Do not force the original decorative colors to remain.
+*/
+@media (forced-colors: active) {
+  .panel,
+  .button,
+  .contact-note,
+  .learning-note,
+  .project-tags li,
+  .tool-tags li,
+  .form-notice {
+    border: 1px solid CanvasText;
+  }
+
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .activity-item:not(:last-child)::before {
+    background: CanvasText;
+  }
+
+  .activity-marker {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* PRINT STYLES */
+
+@media print {
+  /*
+    Print overrides intentionally take priority over the dark theme.
+    These !important declarations are confined to printing.
+  */
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Hide navigation, decorative artwork, and the practice form. */
+  .sidebar,
+  .topbar,
+  .skip-link,
+  .hero-art,
+  .hero-actions,
+  .contact,
+  .footer-link {
+    display: none !important;
+  }
+
+  .workspace {
+    margin-left: 0;
+  }
+
+  .main-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  /* Stack content to make better use of the printed page. */
+  .hero,
+  .stats-grid,
+  .project-grid,
+  .skills-activity-grid {
+    display: block;
+  }
+
+  .panel {
+    margin-bottom: 16px;
+    border-color: #777;
+    break-inside: avoid;
+  }
+
+  .project-image {
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  /* Printed percentages still show each skill's value. */
+  .skill-item meter {
+    display: none;
+  }
+
+  .projects:target,
+  .statistics:target {
+    outline: none;
+  }
+}
