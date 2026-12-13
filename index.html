@@ -357,17 +357,175 @@
           </div>
         </section>
 
-        <section id="skills" class="panel" aria-labelledby="skills-title">
-          <p class="eyebrow">MY TOOLKIT</p>
-          <h2 id="skills-title">Skills &amp; technologies</h2>
-          <p>The foundations I use and the skills I keep growing.</p>
-        </section>
+        <!-- SKILLS AND ACTIVITY -->
+        <div class="skills-activity-grid">
+          <!-- SKILLS -->
+          <section
+            id="skills"
+            class="panel detail-panel"
+            aria-labelledby="skills-title"
+          >
+            <p class="eyebrow">MY TOOLKIT</p>
+            <h2 id="skills-title">Skills &amp; technologies</h2>
 
-        <section id="activity" class="panel" aria-labelledby="activity-title">
-          <p class="eyebrow">STEADY PROGRESS</p>
-          <h2 id="activity-title">Recent activity</h2>
-          <p>A timeline of learning milestones and project updates.</p>
-        </section>
+            <p class="detail-intro">
+              The foundations I reach for, and the skills I keep growing.
+            </p>
+
+            <p id="skills-note" class="skills-note">
+              Illustrative self-assessments, not certifications.
+            </p>
+
+            <!-- Each label is connected to its meter through for/id. -->
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="html-skill">HTML &amp; semantic structure</label>
+                  <span aria-hidden="true">95%</span>
+                </div>
+
+                <meter
+                  id="html-skill"
+                  min="0"
+                  max="100"
+                  value="95"
+                  aria-describedby="skills-note"
+                >
+                  95%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="css-skill">CSS &amp; responsive layouts</label>
+                  <span aria-hidden="true">90%</span>
+                </div>
+
+                <meter
+                  id="css-skill"
+                  min="0"
+                  max="100"
+                  value="90"
+                  aria-describedby="skills-note"
+                >
+                  90%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="accessibility-skill">Accessibility</label>
+                  <span aria-hidden="true">80%</span>
+                </div>
+
+                <meter
+                  id="accessibility-skill"
+                  min="0"
+                  max="100"
+                  value="80"
+                  aria-describedby="skills-note"
+                >
+                  80%
+                </meter>
+              </div>
+
+              <div class="skill-item">
+                <div class="skill-heading">
+                  <label for="design-skill">UI design</label>
+                  <span aria-hidden="true">75%</span>
+                </div>
+
+                <meter
+                  id="design-skill"
+                  min="0"
+                  max="100"
+                  value="75"
+                  aria-describedby="skills-note"
+                >
+                  75%
+                </meter>
+              </div>
+            </div>
+
+            <div class="toolkit">
+              <h3>Also in my toolkit</h3>
+
+              <ul class="tool-tags" role="list">
+                <li>Git</li>
+                <li>Figma</li>
+                <li>VS Code</li>
+                <li>DevTools</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section
+            id="activity"
+            class="panel detail-panel"
+            aria-labelledby="activity-title"
+          >
+            <p class="eyebrow">SMALL STEPS, STEADY PROGRESS</p>
+            <h2 id="activity-title">Recent activity</h2>
+
+            <p class="detail-intro">
+              A few milestones from this illustrative workspace, newest first.
+            </p>
+
+            <!-- An ordered list communicates the sequence of events. -->
+            <ol class="activity-timeline" role="list">
+              <li class="activity-item">
+                <span class="activity-marker marker-purple" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Shipped Orbit Analytics</h3>
+
+                  <p>Turned wireframes into a responsive dashboard concept.</p>
+
+                  <time datetime="2026-12-10">December 10, 2026</time>
+                </div>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-marker marker-green" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Improved keyboard navigation</h3>
+
+                  <p>Refined focus styles and navigation in Folio Studio.</p>
+
+                  <time datetime="2026-12-08">December 8, 2026</time>
+                </div>
+              </li>
+
+              <li class="activity-item">
+                <span class="activity-marker marker-peach" aria-hidden="true"
+                  >✓</span
+                >
+
+                <div class="activity-content">
+                  <h3>Explored CSS Grid</h3>
+
+                  <p>
+                    Practiced flexible tracks, gaps, and responsive card
+                    layouts.
+                  </p>
+
+                  <time datetime="2026-12-05">December 5, 2026</time>
+                </div>
+              </li>
+            </ol>
+
+            <div class="learning-note">
+              <p class="eyebrow">CURRENTLY EXPLORING</p>
+              <p>Container queries &amp; CSS architecture</p>
+            </div>
+          </section>
+        </div>
 
         <section id="contact" class="panel" aria-labelledby="contact-title">
           <p class="eyebrow">LET'S CONNECT</p>

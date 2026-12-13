@@ -750,3 +750,216 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   COMMIT 4: SKILLS AND ACTIVITY
+   ========================================================= */
+
+/* Two independent panels, displayed side by side. */
+.skills-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-block: 32px;
+}
+
+/* Grid gap replaces the margin inherited from .panel. */
+.detail-panel {
+  min-width: 0;
+  margin: 0;
+}
+
+.detail-intro {
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+
+.skills-note {
+  margin-bottom: 24px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* SKILLS */
+
+.skill-list {
+  display: grid;
+  gap: 22px;
+}
+
+.skill-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+
+.skill-heading label {
+  min-width: 0;
+}
+
+.skill-heading > span {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* Native meters expose values to assistive technology. */
+.skill-item meter {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #303039;
+}
+
+/* Chrome, Edge, and Safari: meter track. */
+.skill-item meter::-webkit-meter-bar {
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: #303039;
+}
+
+/* Chrome, Edge, and Safari: filled portion. */
+.skill-item meter::-webkit-meter-optimum-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f77d0, #b7a0ff);
+}
+
+/* Firefox: filled portion. Keep this rule separate. */
+.skill-item meter::-moz-meter-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8f77d0, #b7a0ff);
+}
+
+/* TOOLKIT BADGES */
+
+.toolkit {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.toolkit h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool-tags li {
+  padding: 4px 10px;
+  border: 1px solid #40374b;
+  border-radius: 6px;
+  background: #27222f;
+  color: #d0c6dd;
+  font-size: 0.875rem;
+}
+
+/* ACTIVITY TIMELINE */
+
+.activity-timeline {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A fixed marker column and a flexible text column. */
+.activity-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 26px;
+}
+
+.activity-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Connect each marker to the next, except for the final item. */
+.activity-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 0;
+  left: 15px;
+  width: 2px;
+  background: #494151;
+}
+
+.activity-marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.875rem;
+}
+
+.marker-purple {
+  color: #c5aaff;
+  background: #30283f;
+}
+
+.marker-green {
+  color: #a7dfcf;
+  background: #223a34;
+}
+
+.marker-peach {
+  color: #edb9a3;
+  background: #3d2e29;
+}
+
+.activity-content h3 {
+  margin: 3px 0 8px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.activity-content p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.activity-content time {
+  display: block;
+  margin-top: 8px;
+  color: #b5a5c8;
+  font-size: 0.875rem;
+}
+
+/* LEARNING NOTE */
+
+.learning-note {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #493a58;
+  border-radius: 8px;
+  background: #26202f;
+}
+
+.learning-note > p:last-child {
+  color: #d8c8ef;
+  font-size: 0.875rem;
+}
+
+/* Stack the panels when two columns would become cramped. */
+@media (max-width: 1100px) {
+  .skills-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
