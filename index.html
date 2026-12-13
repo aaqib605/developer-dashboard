@@ -173,10 +173,188 @@
           </dl>
         </section>
 
-        <section id="projects" class="panel" aria-labelledby="projects-title">
-          <p class="eyebrow">SELECTED WORK</p>
-          <h2 id="projects-title">Built with purpose</h2>
-          <p>Explore the ideas and decisions behind my featured projects.</p>
+        <!-- FEATURED PROJECTS -->
+        <section
+          id="projects"
+          class="projects"
+          aria-labelledby="projects-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SELECTED WORK</p>
+              <h2 id="projects-title">Built with purpose</h2>
+            </div>
+
+            <p class="section-meta">03 illustrative projects</p>
+          </div>
+
+          <div class="project-grid">
+            <!-- PROJECT 1 -->
+            <article class="panel project-card" aria-labelledby="orbit-title">
+              <img
+                class="project-image"
+                src="assets/images/orbit.svg"
+                alt="Orbit dashboard concept with summary metrics and a purple growth chart."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">DASHBOARD</p>
+                <h3 id="orbit-title">Orbit Analytics</h3>
+
+                <p class="project-description">
+                  A calmer home for the numbers that matter. A responsive
+                  analytics interface.
+                </p>
+
+                <ul class="project-tags" aria-label="Orbit technologies">
+                  <li>HTML</li>
+                  <li>CSS Grid</li>
+                  <li>SVG</li>
+                </ul>
+
+                <!-- Native disclosure: works without JavaScript. -->
+                <details class="project-details">
+                  <summary>About Orbit Analytics</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Make dense information readable on small screens.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Reflow metric cards with Grid and use a scalable chart
+                      illustration.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      Grid tracks, responsive images, and clear content
+                      hierarchy.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no live analytics service.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- PROJECT 2 -->
+            <article class="panel project-card" aria-labelledby="folio-title">
+              <img
+                class="project-image"
+                src="assets/images/folio.svg"
+                alt="Folio portfolio concept with bold typography and a green geometric globe."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">PORTFOLIO</p>
+                <h3 id="folio-title">Folio Studio</h3>
+
+                <p class="project-description">
+                  A bold, minimal canvas for creative work. Designed to let the
+                  details speak.
+                </p>
+
+                <ul class="project-tags" aria-label="Folio technologies">
+                  <li>HTML</li>
+                  <li>Flexbox</li>
+                  <li>Typography</li>
+                </ul>
+
+                <details class="project-details">
+                  <summary>About Folio Studio</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Balance expressive typography with readability.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Use fluid headings, generous spacing, and a restrained
+                      palette.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      clamp(), spacing, and reusable visual styles.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no external portfolio linked.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+
+            <!-- PROJECT 3 -->
+            <article
+              class="panel project-card"
+              aria-labelledby="taskflow-title"
+            >
+              <img
+                class="project-image"
+                src="assets/images/taskflow.svg"
+                alt="Taskflow board concept with labeled To do, In progress, and Done columns."
+                width="640"
+                height="360"
+                loading="lazy"
+              />
+
+              <div class="project-body">
+                <p class="project-category">PRODUCTIVITY</p>
+                <h3 id="taskflow-title">Taskflow</h3>
+
+                <p class="project-description">
+                  A little more focus, a little less friction. A clean workspace
+                  for everyday tasks.
+                </p>
+
+                <ul class="project-tags" aria-label="Taskflow technologies">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>Responsive</li>
+                </ul>
+
+                <details class="project-details">
+                  <summary>About Taskflow</summary>
+
+                  <div class="project-notes">
+                    <p>
+                      <strong>Challenge:</strong>
+                      Communicate task status without relying on color alone.
+                    </p>
+
+                    <p>
+                      <strong>Approach:</strong>
+                      Pair color with named columns and readable task labels.
+                    </p>
+
+                    <p>
+                      <strong>Practice:</strong>
+                      Semantic structure, contrast, and flexible layouts.
+                    </p>
+
+                    <p class="project-disclaimer">
+                      Illustrative concept; no task editing or storage.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </article>
+          </div>
         </section>
 
         <section id="skills" class="panel" aria-labelledby="skills-title">

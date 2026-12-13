@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#302747"></rect>
+
+  <rect x="40" y="30" width="560" height="300" rx="12" fill="#18191f"></rect>
+
+  <g font-family="Arial, sans-serif" fill="#eee9fa">
+    <text x="64" y="67" font-size="20" font-weight="bold">
+      orbit / analytics
+    </text>
+
+    <text x="64" y="107" font-size="14" fill="#aaaab7">
+      A little perspective on your progress.
+    </text>
+
+    <rect x="64" y="129" width="240" height="62" rx="8" fill="#292333"></rect>
+
+    <rect x="320" y="129" width="256" height="62" rx="8" fill="#292333"></rect>
+
+    <text x="80" y="154" font-size="12">TOTAL VIEWS</text>
+    <text x="80" y="179" font-size="22">24,892</text>
+
+    <text x="336" y="154" font-size="12">GROWTH</text>
+    <text x="336" y="179" font-size="22">+18.6%</text>
+  </g>
+
+  <path d="M64 230H576 M64 265H576 M64 300H576" stroke="#35303f"></path>
+
+  <path d="M64 292 130 270 200 278 270 240 340 254 410 218 480 230 576 204" fill="none" stroke="#b7a0ff" stroke-width="5" stroke-linejoin="round"></path>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#b9c6b9"></rect>
+
+  <rect x="40" y="30" width="560" height="300" rx="12" fill="#f0eee8"></rect>
+
+  <g font-family="Arial, sans-serif" fill="#263d31">
+    <text x="64" y="70" font-size="23" font-weight="bold">
+      folio®
+    </text>
+
+    <text x="64" y="118" font-size="12" letter-spacing="2">
+      INDEPENDENT DESIGN STUDIO
+    </text>
+
+    <text x="64" y="181" font-size="48" font-weight="bold">
+      Less, but
+    </text>
+
+    <text x="64" y="235" font-size="48" font-weight="bold">
+      better.
+    </text>
+
+    <text x="64" y="284" font-size="13">
+      Thoughtful design. Lasting impressions.
+    </text>
+  </g>
+
+  <circle cx="465" cy="196" r="81" fill="#abc0a2"></circle>
+
+  <g fill="none" stroke="#546a50" stroke-width="2">
+    <ellipse cx="465" cy="196" rx="38" ry="81"></ellipse>
+    <ellipse cx="465" cy="196" rx="81" ry="32"></ellipse>
+    <path d="M384 196H546 M465 115V277"></path>
+  </g>
+
+  <circle cx="527" cy="132" r="17" fill="#d88c67"></circle>
+</svg>

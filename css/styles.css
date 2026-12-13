@@ -588,3 +588,165 @@ a {
     padding: 16px 12px;
   }
 }
+
+/* =========================================================
+   COMMIT 3: FEATURED PROJECTS
+   ========================================================= */
+
+.projects {
+  margin-block: 32px;
+  scroll-margin-top: 24px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.section-meta {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Opening one card should not stretch neighboring cards. */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+/*
+  Override .panel spacing.
+  The image reaches the card edges; .project-body owns padding.
+*/
+.project-card {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-color: #8f77ad;
+}
+
+/* Consistent preview proportions, with rounded top corners. */
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+.project-body {
+  padding: 22px;
+}
+
+.project-category {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.project-body h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.project-description {
+  margin-block: 12px 18px;
+  color: var(--text-secondary);
+}
+
+/* Technology tags are descriptive labels, not buttons. */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-tags li {
+  padding: 4px 9px;
+  border: 1px solid #40374b;
+  border-radius: 6px;
+  background: #27222f;
+  color: #d0c6dd;
+  font-size: 0.875rem;
+}
+
+/* Native expandable project information. */
+.project-details {
+  margin-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.project-details summary {
+  padding-block: 14px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Preserve the native disclosure marker. */
+.project-details summary::marker {
+  color: var(--accent);
+}
+
+.project-details summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The browser adds the open attribute when expanded. */
+.project-details[open] summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.project-notes {
+  padding-top: 14px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Space paragraphs only when another paragraph precedes them. */
+.project-notes p + p {
+  margin-top: 12px;
+}
+
+.project-notes strong {
+  color: var(--text-primary);
+}
+
+.project-disclaimer {
+  padding-top: 12px;
+  border-top: 1px dashed #494151;
+}
+
+/* Three columns become two as available space decreases. */
+@media (max-width: 1200px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Use one column on narrower layouts. */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+}
