@@ -300,3 +300,291 @@ a {
     padding: 22px;
   }
 }
+
+/* =========================================================
+   COMMIT 2: HERO AND STATISTICS
+   ========================================================= */
+
+/* HERO: two columns for the introduction and illustration. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+  padding: clamp(24px, 3vw, 44px);
+  border-color: #483954;
+  background:
+    radial-gradient(ellipse at top right, #352743, transparent 65%),
+    var(--bg-card);
+}
+
+/* Allow grid children to shrink without forcing overflow. */
+.hero-copy,
+.hero-art {
+  min-width: 0;
+}
+
+/* Availability text communicates the status alongside the dot. */
+.availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b5dccd;
+  font-size: 0.875rem;
+}
+
+.availability > span {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #9bdec5;
+  box-shadow: 0 0 0 4px rgb(155 222 197 / 10%);
+}
+
+.hero h2 {
+  margin-block: 20px;
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.hero-description {
+  max-width: 46ch;
+  color: var(--text-secondary);
+}
+
+/* Flexbox arranges the navigation links in a wrapping row. */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* These look like buttons but remain anchors for navigation. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #1d142f;
+}
+
+.button-primary:hover {
+  background: #cbb9ff;
+}
+
+.button-secondary {
+  background: #25212d;
+  border-color: #574965;
+}
+
+.button-secondary:hover {
+  background: #332b3e;
+  border-color: var(--accent);
+}
+
+.hero-note {
+  margin-top: 24px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* CODE ILLUSTRATION */
+
+/* Establish the positioning reference for the caption. */
+.hero-art {
+  position: relative;
+  padding: 12px 8px 28px;
+}
+
+.code-window {
+  border: 1px solid #594469;
+  border-radius: 12px;
+  background: #19171f;
+  box-shadow: 0 20px 40px rgb(0 0 0 / 20%);
+  transform: rotate(-2deg);
+}
+
+.code-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #383040;
+  color: #b8a9c8;
+  font: 0.75rem/1.5 monospace;
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots > span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ad95bf;
+}
+
+/* Preserve indentation while allowing long lines to wrap. */
+.code-content {
+  margin: 0;
+  padding: 22px 18px;
+  color: #e3daed;
+  font: 0.875rem/1.9 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-content code {
+  font: inherit;
+}
+
+.code-comment {
+  color: #ab9bb9;
+}
+
+.code-tag {
+  color: #c6a6f5;
+}
+
+.code-value {
+  color: #a7d4b4;
+}
+
+.art-caption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 8px 12px;
+  border: 1px solid #624975;
+  border-radius: 7px;
+  background: #302638;
+  color: #d2b9f7;
+  font-size: 0.75rem;
+}
+
+/* STATISTICS */
+
+.statistics {
+  margin-block: 28px;
+  scroll-margin-top: 24px;
+}
+
+.stats-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.stats-heading h2 {
+  font-size: 1.25rem;
+}
+
+.stats-heading p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Four equal columns; gap owns the spacing between cards. */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+}
+
+/* Override the bottom margin inherited from .panel. */
+.stat-card {
+  margin: 0;
+  padding: 22px;
+}
+
+.stat-card dt {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Remove the browser's default description indentation. */
+.stat-card dd {
+  margin: 0;
+}
+
+.stat-card .stat-value {
+  margin-block: 12px 6px;
+  font-size: 2.5rem;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.stat-value > span {
+  margin-left: 3px;
+  color: var(--accent);
+  font-size: 1.5rem;
+}
+
+.stat-description {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* RESPONSIVE HERO AND STATISTICS */
+
+/* Stack the hero and switch statistics to two columns. */
+@media (max-width: 1100px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* On narrow screens, use one column and vertical buttons. */
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .code-window {
+    transform: none;
+  }
+
+  .hero-art {
+    padding-inline: 0;
+  }
+
+  .code-content {
+    padding: 16px 12px;
+  }
+}

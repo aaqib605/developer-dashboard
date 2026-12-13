@@ -70,23 +70,107 @@
           <span class="badge">Portfolio demo</span>
         </div>
 
-        <!-- These sections gain their full content in later commits. -->
-        <section id="overview" class="panel" aria-labelledby="overview-title">
-          <p class="eyebrow">INTRODUCTION</p>
-          <h2 id="overview-title">Hey, I'm Alex.</h2>
-          <p>A frontend developer building thoughtful digital experiences.</p>
+        <!-- HERO: introduction and decorative code illustration -->
+        <section
+          id="overview"
+          class="panel hero"
+          aria-labelledby="overview-title"
+        >
+          <div class="hero-copy">
+            <p class="availability">
+              <span aria-hidden="true"></span>
+              Open to opportunities
+            </p>
+
+            <h2 id="overview-title">
+              Hey, I'm Alex.<br />
+              I build for <span class="accent">the web.</span>
+            </h2>
+
+            <p class="hero-description">
+              A frontend developer turning complex problems into simple,
+              thoughtful digital experiences. One detail at a time.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">
+                Explore my work
+              </a>
+
+              <a class="button button-secondary" href="#contact">
+                Get in touch
+              </a>
+            </div>
+
+            <p class="hero-note">A little creativity. A lot of curiosity.</p>
+          </div>
+
+          <!-- Decorative only: contains no essential information or controls. -->
+          <div class="hero-art" aria-hidden="true">
+            <div class="code-window">
+              <div class="code-toolbar">
+                <span class="window-dots">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+
+                <span>about-me.html</span>
+              </div>
+
+              <!-- Keep this indentation: pre preserves whitespace. -->
+              <pre
+                class="code-content"
+              ><code><span class="code-comment">&lt;!-- always learning --&gt;</span>
+&lt;<span class="code-tag">developer</span>
+  name=<span class="code-value">"Alex Morgan"</span>
+  focus=<span class="code-value">"frontend"</span>
+  coffee=<span class="code-value">"always"</span>
+&gt;
+  Ideas into experiences
+&lt;/<span class="code-tag">developer</span>&gt;</code></pre>
+            </div>
+
+            <p class="art-caption">&lt;/&gt; Built with curiosity</p>
+          </div>
         </section>
 
+        <!-- STATISTICS: labels and their associated values -->
         <section
           id="statistics"
-          class="panel"
+          class="statistics"
           aria-labelledby="statistics-title"
         >
-          <p class="eyebrow">AT A GLANCE</p>
-          <h2 id="statistics-title">My statistics</h2>
-          <p>
-            A snapshot of projects, learning, and contributions will live here.
-          </p>
+          <div class="stats-heading">
+            <h2 id="statistics-title">At a glance</h2>
+            <p>Illustrative portfolio statistics</p>
+          </div>
+
+          <dl class="stats-grid">
+            <div class="panel stat-card">
+              <dt>Projects completed</dt>
+              <dd class="stat-value">12<span>+</span></dd>
+              <dd class="stat-description">Ideas brought to life</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Technologies explored</dt>
+              <dd class="stat-value">08</dd>
+              <dd class="stat-description">And always learning</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Years of learning</dt>
+              <dd class="stat-value">03<span>+</span></dd>
+              <dd class="stat-description">Progress, every day</dd>
+            </div>
+
+            <div class="panel stat-card">
+              <dt>Open source contributions</dt>
+              <dd class="stat-value">24</dd>
+              <dd class="stat-description">Better, together</dd>
+            </div>
+          </dl>
         </section>
 
         <section id="projects" class="panel" aria-labelledby="projects-title">
