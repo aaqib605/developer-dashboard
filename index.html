@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Make mobile browsers use the actual device width. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="DevSpace — a developer portfolio built with HTML and CSS."
+    />
+    <meta name="color-scheme" content="dark" />
+
+    <title>DevSpace | Developer Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <!-- Keyboard users can bypass the repeated navigation. -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <aside class="sidebar" aria-label="Portfolio sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>
+        <span>DevSpace<span class="accent">.</span></span>
+      </a>
+
+      <p class="nav-label">WORKSPACE</p>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#activity">Activity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="profile">
+        <span class="avatar" aria-hidden="true">AM</span>
+
+        <div>
+          <p class="profile-name">Alex Morgan</p>
+          <p class="profile-role">Frontend developer</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <p>
+          <span class="muted">Workspace /</span>
+          Portfolio overview
+        </p>
+
+        <a class="contact-link" href="#contact">Let's talk</a>
+      </header>
+
+      <!--
+      tabindex="-1" allows the skip link to focus main
+      without adding another stop to the normal Tab sequence.
+    -->
+      <main id="main" class="main-content" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">THE DEVELOPER BEHIND THE CODE</p>
+            <h1>My workspace<span class="accent">.</span></h1>
+          </div>
+
+          <span class="badge">Portfolio demo</span>
+        </div>
+
+        <!-- These sections gain their full content in later commits. -->
+        <section id="overview" class="panel" aria-labelledby="overview-title">
+          <p class="eyebrow">INTRODUCTION</p>
+          <h2 id="overview-title">Hey, I'm Alex.</h2>
+          <p>A frontend developer building thoughtful digital experiences.</p>
+        </section>
+
+        <section
+          id="statistics"
+          class="panel"
+          aria-labelledby="statistics-title"
+        >
+          <p class="eyebrow">AT A GLANCE</p>
+          <h2 id="statistics-title">My statistics</h2>
+          <p>
+            A snapshot of projects, learning, and contributions will live here.
+          </p>
+        </section>
+
+        <section id="projects" class="panel" aria-labelledby="projects-title">
+          <p class="eyebrow">SELECTED WORK</p>
+          <h2 id="projects-title">Built with purpose</h2>
+          <p>Explore the ideas and decisions behind my featured projects.</p>
+        </section>
+
+        <section id="skills" class="panel" aria-labelledby="skills-title">
+          <p class="eyebrow">MY TOOLKIT</p>
+          <h2 id="skills-title">Skills &amp; technologies</h2>
+          <p>The foundations I use and the skills I keep growing.</p>
+        </section>
+
+        <section id="activity" class="panel" aria-labelledby="activity-title">
+          <p class="eyebrow">STEADY PROGRESS</p>
+          <h2 id="activity-title">Recent activity</h2>
+          <p>A timeline of learning milestones and project updates.</p>
+        </section>
+
+        <section id="contact" class="panel" aria-labelledby="contact-title">
+          <p class="eyebrow">LET'S CONNECT</p>
+          <h2 id="contact-title">Great things start with a hello.</h2>
+          <p>Have an interesting idea? Our contact form will go here.</p>
+        </section>
+
+        <footer class="footer">
+          <p>© 2026 Alex Morgan · DevSpace learning project</p>
+          <p>Fictional portfolio. Built with HTML and CSS.</p>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
