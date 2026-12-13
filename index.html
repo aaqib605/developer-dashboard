@@ -527,15 +527,162 @@
           </section>
         </div>
 
-        <section id="contact" class="panel" aria-labelledby="contact-title">
-          <p class="eyebrow">LET'S CONNECT</p>
-          <h2 id="contact-title">Great things start with a hello.</h2>
-          <p>Have an interesting idea? Our contact form will go here.</p>
+        <!-- CONTACT -->
+        <section
+          id="contact"
+          class="panel contact"
+          aria-labelledby="contact-title"
+        >
+          <div class="contact-copy">
+            <p class="eyebrow">LET'S MAKE SOMETHING GOOD</p>
+
+            <h2 id="contact-title">
+              Great things start with a
+              <span class="accent">hello.</span>
+            </h2>
+
+            <p class="contact-description">
+              Have an idea, a question, or an interesting challenge? Start a
+              conversation with a little context.
+            </p>
+
+            <div class="contact-note">
+              <h3>A practice space</h3>
+
+              <p id="contact-help">
+                This demo checks your entries in the browser. It does not
+                deliver a message or save your entries to a server. Use sample
+                details to try it.
+              </p>
+            </div>
+          </div>
+
+          <!--
+    This is intentionally a demo form.
+
+    No name attributes:
+    entered values are excluded from this local GET submission.
+
+    A real form needs field names, a POST endpoint,
+    and server-side validation.
+  -->
+          <form
+            class="contact-form"
+            action="#form-preview"
+            method="get"
+            aria-labelledby="contact-title"
+            aria-describedby="contact-help form-requirements"
+          >
+            <p id="form-requirements" class="form-requirements">
+              Fields marked “required” must be completed.
+            </p>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="contact-name">
+                  Your name <span>(required)</span>
+                </label>
+
+                <input
+                  id="contact-name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Alex Morgan"
+                  required
+                  minlength="2"
+                  maxlength="80"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">
+                  Email address <span>(required)</span>
+                </label>
+
+                <input
+                  id="contact-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                  maxlength="254"
+                />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-topic">
+                What’s on your mind? <span>(optional)</span>
+              </label>
+
+              <select id="contact-topic">
+                <option value="">Choose a topic</option>
+                <option value="collaboration">Project collaboration</option>
+                <option value="opportunity">Work opportunity</option>
+                <option value="hello">Just saying hello</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">
+                Your message <span>(required)</span>
+              </label>
+
+              <textarea
+                id="contact-message"
+                rows="5"
+                placeholder="Tell me a little about your idea…"
+                required
+                minlength="10"
+                maxlength="2000"
+                aria-describedby="message-help"
+              ></textarea>
+
+              <p id="message-help" class="field-help">
+                Use 10–2,000 characters. Sample text is fine.
+              </p>
+            </div>
+
+            <div class="form-actions">
+              <p>Practice only. No message delivery.</p>
+
+              <button class="button button-primary" type="submit">
+                Try the demo form
+              </button>
+            </div>
+          </form>
+
+          <!--
+    CSS :target reveals this anchor destination after submission.
+    This notice is not proof of message delivery.
+  -->
+          <div
+            id="form-preview"
+            class="form-notice"
+            tabindex="-1"
+            aria-labelledby="form-notice-title"
+          >
+            <h3 id="form-notice-title">Demo destination — no message sent</h3>
+
+            <p>
+              This is the form’s local destination. A working contact form needs
+              a server or form service to receive and process entries.
+            </p>
+
+            <a href="#contact">Back to the contact form</a>
+          </div>
         </section>
 
+        <!-- FOOTER -->
         <footer class="footer">
-          <p>© 2026 Alex Morgan · DevSpace learning project</p>
-          <p>Fictional portfolio. Built with HTML and CSS.</p>
+          <div>
+            <p class="footer-credit">© 2026 Alex Morgan · DevSpace</p>
+            <p>Fictional portfolio and illustrative projects.</p>
+          </div>
+
+          <p>Built with HTML, CSS &amp; a little care.</p>
+
+          <a class="footer-link" href="#overview"> Back to introduction </a>
         </footer>
       </main>
     </div>
