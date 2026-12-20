@@ -536,7 +536,7 @@ a {
   letter-spacing: -0.04em;
 }
 
-.stat-value > span {
+.stat-value > .stat-suffix {
   margin-left: 3px;
   color: var(--accent);
   font-size: 1.5rem;
@@ -1810,5 +1810,51 @@ a {
     background: #e5f6ed;
     border-color: #397659;
     color: #154a33;
+  }
+}
+
+/* =========================================================
+   COMMIT 9: ANIMATED STATISTICS COUNTERS
+   ========================================================= */
+
+/* Keep numeric characters consistently aligned. */
+
+.stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+  Temporary animated numbers are hidden by default.
+
+  Printing and reduced-motion users will see
+  the original final values.
+*/
+
+.counter-frame {
+  display: none;
+}
+
+/* Enable animated number display when motion is allowed. */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /*
+    Visually hide the original number during animation.
+
+    Keep it available to assistive technology.
+  */
+
+  .counter.is-counting {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Display the temporary animated number. */
+
+  .counter-frame {
+    display: inline;
   }
 }

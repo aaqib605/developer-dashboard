@@ -96,3 +96,156 @@ applyTheme();
 
 // Reveal the button once JavaScript is ready.
 themeButton.hidden = false;
+
+/* =========================================================
+   COMMIT 9: ANIMATED STATISTICS COUNTERS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. SELECT ALL COUNTERS
+   --------------------------------------------------------- */
+
+const counters = document.querySelectorAll("#statistics .counter");
+
+/* ---------------------------------------------------------
+   2. CHECK THE USER'S MOTION PREFERENCE
+   --------------------------------------------------------- */
+
+const motionAllowed = window.matchMedia(
+  "(prefers-reduced-motion: no-preference)",
+);
+
+/* ---------------------------------------------------------
+   3. CREATE THE COUNTER ANIMATION FUNCTION
+   --------------------------------------------------------- */
+
+function animateCounter(counter) {
+  // Read the original text, preserving leading zeros.
+  const digits = counter.textContent.trim();
+
+  // Convert the text into a number.
+  const target = Number(digits);
+
+  // Read the animation duration from HTML.
+  const duration = Number(counter.dataset.duration);
+
+  /* -----------------------------------------------------
+       VALIDATE THE INPUT DATA
+       ----------------------------------------------------- */
+
+  if (
+    !motionAllowed.matches ||
+    !/^\d+$/.test(digits) ||
+    !Number.isSafeInteger(target) ||
+    target === 0 ||
+    !Number.isFinite(duration) ||
+    duration <= 0
+  ) {
+    return;
+  }
+
+  /* -----------------------------------------------------
+       CREATE A TEMPORARY ANIMATED ELEMENT
+       ----------------------------------------------------- */
+
+  const frame = document.createElement("span");
+
+  frame.className = "counter-frame";
+
+  // Avoid announcing every changing number to screen readers.
+  frame.setAttribute("aria-hidden", "true");
+
+  // Begin with the appropriate number of zeros.
+  frame.textContent = "0".repeat(digits.length);
+
+  // Insert the animated number after the original number.
+  counter.after(frame);
+
+  // Visually hide the original number during animation.
+  counter.classList.add("is-counting");
+
+  /* -----------------------------------------------------
+       STORE THE ANIMATION START TIME
+       ----------------------------------------------------- */
+
+  let startTime;
+
+  /* -----------------------------------------------------
+       UPDATE THE COUNTER ON EACH ANIMATION FRAME
+       ----------------------------------------------------- */
+
+  function update(timestamp) {
+    // Record the first animation frame's timestamp.
+    if (startTime === undefined) {
+      startTime = timestamp;
+    }
+
+    // Calculate animation progress between 0 and 1.
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+
+    /* -------------------------------------------------
+           FINISH THE ANIMATION
+           ------------------------------------------------- */
+
+    if (progress === 1 || !motionAllowed.matches) {
+      // Restore the original final number.
+      counter.classList.remove("is-counting");
+
+      // Remove the temporary animated element.
+      frame.remove();
+
+      return;
+    }
+
+    /* -------------------------------------------------
+           CALCULATE THE CURRENT NUMBER
+           ------------------------------------------------- */
+
+    const current = Math.floor(target * progress);
+
+    /* -------------------------------------------------
+           DISPLAY THE CURRENT NUMBER
+           ------------------------------------------------- */
+
+    frame.textContent = String(current).padStart(digits.length, "0");
+
+    // Request the next animation frame.
+    requestAnimationFrame(update);
+  }
+
+  // Start the animation.
+  requestAnimationFrame(update);
+}
+
+/* ---------------------------------------------------------
+   4. DETECT WHEN COUNTERS ENTER THE VIEWPORT
+   --------------------------------------------------------- */
+
+if (
+  motionAllowed.matches &&
+  "IntersectionObserver" in window &&
+  "requestAnimationFrame" in window
+) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      // Ignore counters outside the viewport.
+      if (!entry.isIntersecting) {
+        return;
+      }
+
+      // Stop observing this counter so it animates once.
+      observer.unobserve(entry.target);
+
+      // Start this counter's animation.
+      animateCounter(entry.target);
+    });
+  });
+
+  /* -----------------------------------------------------
+       5. REGISTER EACH COUNTER WITH THE OBSERVER
+       ----------------------------------------------------- */
+
+  counters.forEach((counter) => {
+    observer.observe(counter);
+  });
+}
