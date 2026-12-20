@@ -2107,3 +2107,100 @@ a {
 #contact-status:empty {
   position: absolute;
 }
+
+/* =========================================================
+   COMMIT 13: SMART NAVIGATION AND SCROLL INTERACTIONS
+   ========================================================= */
+
+@media screen {
+  /* -------------------------------------------------------
+     1. ACTIVE SIDEBAR NAVIGATION LINK
+     ------------------------------------------------------- */
+
+  .sidebar .navigation a[aria-current="location"] {
+    background: var(--accent);
+
+    color: var(--bg-page);
+
+    font-weight: 700;
+
+    text-decoration: underline;
+
+    text-underline-offset: 4px;
+  }
+
+  /* -------------------------------------------------------
+     2. SCROLL SPACING
+     ------------------------------------------------------- */
+
+  /*
+    Leave additional space near the bottom of the viewport
+    when scrolling elements into view.
+  */
+
+  html {
+    scroll-padding-bottom: 80px;
+  }
+
+  /* -------------------------------------------------------
+     3. FLOATING BACK-TO-TOP CONTROL
+     ------------------------------------------------------- */
+
+  #back-to-top:not([hidden]) {
+    position: fixed;
+
+    right: max(16px, env(safe-area-inset-right));
+
+    bottom: max(16px, env(safe-area-inset-bottom));
+
+    z-index: 5;
+
+    /* Center the arrow */
+
+    display: grid;
+
+    place-items: center;
+
+    /* Circular shape */
+
+    width: 48px;
+
+    height: 48px;
+
+    border: 1px solid var(--bg-page);
+
+    border-radius: 50%;
+
+    /* Theme-aware appearance */
+
+    background: var(--accent);
+
+    color: var(--bg-page);
+
+    font-size: 1.5rem;
+
+    line-height: 1;
+
+    /* Elevation */
+
+    box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+  }
+
+  /* -------------------------------------------------------
+     4. HOVER STATE
+     ------------------------------------------------------- */
+
+  #back-to-top:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ---------------------------------------------------------
+   5. REMOVE THE CONTROL WHEN PRINTING
+   --------------------------------------------------------- */
+
+@media print {
+  #back-to-top {
+    display: none;
+  }
+}

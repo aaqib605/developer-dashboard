@@ -22,7 +22,7 @@
     <script src="js/script.js" defer></script>
   </head>
 
-  <body>
+  <body id="top" tabindex="-1">
     <!-- Keyboard users can bypass the repeated navigation. -->
     <a class="skip-link" href="#main">Skip to content</a>
 
@@ -698,5 +698,13 @@
         </footer>
       </main>
     </div>
+
+    <!-- =====================================================
+       COMMIT 13: BACK TO TOP CONTROL
+       ===================================================== -->
+
+    <a id="back-to-top" href="#top" aria-label="Back to top" hidden>
+      <span aria-hidden="true">↑</span>
+    </a>
   </body>
 </html>

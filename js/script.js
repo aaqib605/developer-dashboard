@@ -900,3 +900,213 @@ messageCount.hidden = false;
 // Native validation remains available without JavaScript.
 
 contactForm.noValidate = true;
+
+/* =========================================================
+   COMMIT 13: SMART NAVIGATION AND SCROLL INTERACTIONS
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. SELECT THE BACK-TO-TOP CONTROL
+   --------------------------------------------------------- */
+
+const backToTop = document.querySelector("#back-to-top");
+
+/* ---------------------------------------------------------
+   2. CONNECT NAVIGATION LINKS WITH THEIR SECTIONS
+   --------------------------------------------------------- */
+
+const navItems = Array.from(
+  document.querySelectorAll(".navigation a[href^='#']"),
+)
+  .map((link) => ({
+    link,
+
+    section: document.getElementById(link.hash.slice(1)),
+  }))
+
+  .filter((item) => item.section);
+
+/* ---------------------------------------------------------
+   3. STORE THE CURRENT NAVIGATION STATE
+   --------------------------------------------------------- */
+
+// Remember the currently highlighted navigation link.
+
+let currentLink = null;
+
+// Prevent multiple updates within the same animation frame.
+
+let updatePending = false;
+
+/* ---------------------------------------------------------
+   4. UPDATE THE ACTIVE NAVIGATION LINK
+   --------------------------------------------------------- */
+
+function updateNavigation() {
+  // Allow another update to be scheduled.
+
+  updatePending = false;
+
+  /* -----------------------------------------------------
+       READ SCROLL INFORMATION
+       ----------------------------------------------------- */
+
+  const y = window.scrollY;
+
+  const height = window.innerHeight;
+
+  // Determine whether the user has reached the page bottom.
+
+  const atBottom =
+    y > 0 && y + height >= document.documentElement.scrollHeight - 1;
+
+  // Use a reference line 30% down the viewport.
+
+  const readingLine = height * 0.3;
+
+  /* -----------------------------------------------------
+       DETERMINE THE CURRENT SECTION
+       ----------------------------------------------------- */
+
+  // Default to the first navigation item.
+
+  let active = navItems[0];
+
+  // Track the closest section above the reading line.
+
+  let rowTop = -Infinity;
+
+  for (const item of navItems) {
+    // Read the section's position relative to the viewport.
+
+    const top = item.section.getBoundingClientRect().top;
+
+    // Ignore sections that have not reached the reading line.
+
+    if (top > readingLine) {
+      continue;
+    }
+
+    /*
+          Skills and Activity can share the same horizontal row.
+
+          When their top positions are equal, prefer the
+          navigation link selected through the URL fragment.
+        */
+
+    if (top > rowTop || (top === rowTop && item.link.hash === location.hash)) {
+      active = item;
+
+      rowTop = top;
+    }
+  }
+
+  /* -----------------------------------------------------
+       HANDLE TOP AND BOTTOM EDGE CASES
+       ----------------------------------------------------- */
+
+  if (atBottom) {
+    active = navItems[navItems.length - 1];
+  }
+
+  if (y <= 0) {
+    active = navItems[0];
+  }
+
+  /* -----------------------------------------------------
+       UPDATE THE ACTIVE NAVIGATION LINK
+       ----------------------------------------------------- */
+
+  if (active && active.link !== currentLink) {
+    // Remove the previous active state, if one exists.
+
+    currentLink?.removeAttribute("aria-current");
+
+    // Remember the new active link.
+
+    currentLink = active.link;
+
+    // Mark the current navigation location.
+
+    currentLink.setAttribute("aria-current", "location");
+  }
+
+  /* -----------------------------------------------------
+       SHOW OR HIDE THE BACK-TO-TOP CONTROL
+       ----------------------------------------------------- */
+
+  backToTop.hidden = y < 400;
+}
+
+/* ---------------------------------------------------------
+   5. SCHEDULE NAVIGATION UPDATES
+   --------------------------------------------------------- */
+
+function scheduleNavigation() {
+  // Avoid scheduling duplicate updates.
+
+  if (updatePending) {
+    return;
+  }
+
+  updatePending = true;
+
+  // Run the update before an upcoming browser repaint.
+
+  window.requestAnimationFrame(updateNavigation);
+}
+
+/* ---------------------------------------------------------
+   6. LISTEN FOR BROWSER EVENTS
+   --------------------------------------------------------- */
+
+// Respond to page scrolling.
+
+window.addEventListener("scroll", scheduleNavigation, { passive: true });
+
+// Respond to viewport size changes.
+
+window.addEventListener("resize", scheduleNavigation);
+
+// Respond to navigation fragment changes.
+
+window.addEventListener("hashchange", scheduleNavigation);
+
+// Respond when the browser displays or restores the page.
+
+window.addEventListener("pageshow", scheduleNavigation);
+
+/* ---------------------------------------------------------
+   7. OBSERVE SECTION VISIBILITY
+   --------------------------------------------------------- */
+
+/*
+  Recalculate navigation when section visibility changes.
+
+  This helps when filtering projects or expanding
+  project details changes the page layout.
+*/
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(
+    scheduleNavigation,
+
+    {
+      threshold: [0, 0.5, 1],
+    },
+  );
+
+  // Register each section with the observer.
+
+  navItems.forEach((item) => {
+    sectionObserver.observe(item.section);
+  });
+}
+
+/* ---------------------------------------------------------
+   8. INITIALIZE NAVIGATION
+   --------------------------------------------------------- */
+
+// Set the correct navigation state immediately on page load.
+
+updateNavigation();
