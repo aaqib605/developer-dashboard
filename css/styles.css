@@ -1673,3 +1673,142 @@ a {
     outline: none;
   }
 }
+
+/* =========================================================
+   COMMIT 8: LIGHT AND DARK THEME SWITCHER
+   ========================================================= */
+
+/* Group the theme button and contact link. */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Theme toggle button */
+
+#theme-toggle {
+  min-height: 44px;
+  padding: 8px 14px;
+
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+
+  background: var(--bg-card);
+  color: var(--accent);
+
+  font: inherit;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   LIGHT THEME
+
+   Our existing dark theme remains the default.
+   JavaScript adds data-theme="light" to the HTML element.
+   ========================================================= */
+
+@media screen {
+  /* Override the original design tokens. */
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-page: #f6f5fa;
+    --bg-sidebar: #fcfbff;
+    --bg-card: #ffffff;
+
+    --text-primary: #201c2a;
+    --text-secondary: #595367;
+
+    --accent: #6236ae;
+    --border: #d9d4e3;
+
+    --tint: #f0eafa;
+  }
+
+  /* HERO SECTION */
+
+  [data-theme="light"] .hero {
+    background:
+      radial-gradient(ellipse at top right, #e7dcff, transparent 65%),
+      var(--bg-card);
+
+    border-color: var(--border);
+  }
+
+  [data-theme="light"] .hero:target {
+    border-color: var(--accent);
+  }
+
+  [data-theme="light"] .availability {
+    color: #21634c;
+  }
+
+  [data-theme="light"] .availability > span {
+    background: #237653;
+  }
+
+  /* SHARED COMPONENTS */
+
+  [data-theme="light"] .brand-icon,
+  [data-theme="light"] .avatar,
+  [data-theme="light"] .navigation a:hover,
+  [data-theme="light"] .navigation a:focus-visible,
+  [data-theme="light"] .button-secondary,
+  [data-theme="light"] .project-tags li,
+  [data-theme="light"] .tool-tags li,
+  [data-theme="light"] .learning-note,
+  [data-theme="light"] .contact-note {
+    background: var(--tint);
+    border-color: var(--border);
+    color: var(--text-primary);
+  }
+
+  /* BUTTONS */
+
+  [data-theme="light"] .button-secondary:hover {
+    border-color: var(--accent);
+  }
+
+  [data-theme="light"] .button-primary,
+  [data-theme="light"] .skip-link {
+    color: white;
+  }
+
+  [data-theme="light"] .button-primary:hover {
+    background: #4f278e;
+  }
+
+  /* ACTIVITY AND FORM TEXT */
+
+  [data-theme="light"] .activity-content time,
+  [data-theme="light"] .learning-note > p:last-child,
+  [data-theme="light"] .contact-form input::placeholder,
+  [data-theme="light"] .contact-form textarea::placeholder {
+    color: var(--text-secondary);
+  }
+
+  /* INVALID FORM CONTROLS */
+
+  [data-theme="light"] .contact-form input:user-invalid,
+  [data-theme="light"] .contact-form textarea:user-invalid {
+    border-color: #a62743;
+  }
+
+  /* FORM DEMO NOTICE */
+
+  [data-theme="light"] .form-notice {
+    background: #e5f6ed;
+    border-color: #397659;
+    color: #154a33;
+  }
+}

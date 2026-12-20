@@ -3,17 +3,23 @@
   <head>
     <meta charset="UTF-8" />
 
-    <!-- Make mobile browsers use the actual device width. -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <meta
       name="description"
-      content="DevSpace — a developer portfolio built with HTML and CSS."
+      content="DevSpace — a developer portfolio built with HTML, CSS and JavaScript."
     />
-    <meta name="color-scheme" content="dark" />
+
+    <!-- The website supports both color schemes. -->
+    <meta name="color-scheme" content="dark light" />
 
     <title>DevSpace | Developer Portfolio</title>
+
+    <!-- External stylesheet -->
     <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- External JavaScript file -->
+    <script src="js/script.js" defer></script>
   </head>
 
   <body>
@@ -53,7 +59,12 @@
           Portfolio overview
         </p>
 
-        <a class="contact-link" href="#contact">Let's talk</a>
+        <div class="topbar-actions">
+          <!-- JavaScript reveals and controls this button. -->
+          <button id="theme-toggle" type="button" hidden>Switch theme</button>
+
+          <a class="contact-link" href="#contact"> Let's talk </a>
+        </div>
       </header>
 
       <!--
@@ -692,7 +703,7 @@
             <p>Fictional portfolio and illustrative projects.</p>
           </div>
 
-          <p>Built with HTML, CSS &amp; a little care.</p>
+          <p>Built with HTML, CSS &amp; JavaScript.</p>
 
           <a class="footer-link" href="#overview"> Back to introduction </a>
         </footer>
