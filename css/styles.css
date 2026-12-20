@@ -2013,3 +2013,97 @@ a {
     display: none;
   }
 }
+
+/* =========================================================
+   COMMIT 12: INTERACTIVE CONTACT FORM VALIDATION
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. VALIDATION DESIGN TOKENS
+   --------------------------------------------------------- */
+
+.contact-form {
+  --error-color: #ffb4bf;
+  --success-color: #a7dfcf;
+}
+
+/* Light theme validation colors */
+
+[data-theme="light"] .contact-form {
+  --error-color: #a62743;
+  --success-color: #21634c;
+}
+
+/* ---------------------------------------------------------
+   2. MESSAGE CHARACTER COUNTER
+   --------------------------------------------------------- */
+
+.message-meta {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  align-items: baseline;
+
+  justify-content: space-between;
+
+  gap: 4px 12px;
+}
+
+#message-count {
+  color: var(--text-secondary);
+
+  font-size: 0.875rem;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   3. INLINE VALIDATION ERRORS
+   --------------------------------------------------------- */
+
+/*
+  Apply spacing and error colors only when
+  an error message contains text.
+*/
+
+.field-error:not(:empty) {
+  margin-top: 8px;
+
+  color: var(--error-color);
+
+  font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------
+   4. INVALID INPUT STYLING
+   --------------------------------------------------------- */
+
+.contact-form [aria-invalid="true"] {
+  border-color: var(--error-color);
+
+  border-inline-start-width: 4px;
+}
+
+/* ---------------------------------------------------------
+   5. SUCCESSFUL VALIDATION MESSAGE
+   --------------------------------------------------------- */
+
+#contact-status:not(:empty) {
+  padding: 12px 16px;
+
+  border: 1px solid currentColor;
+
+  border-radius: 8px;
+
+  color: var(--success-color);
+}
+
+/*
+  Prevent an empty status element from occupying
+  an additional row in the form grid.
+*/
+
+#contact-status:empty {
+  position: absolute;
+}

@@ -684,3 +684,219 @@ updateProjects();
 // Reveal the controls after successful initialization.
 
 projectTools.hidden = false;
+
+/* =========================================================
+   COMMIT 12: INTERACTIVE CONTACT FORM VALIDATION
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. SELECT HTML ELEMENTS
+   --------------------------------------------------------- */
+
+// Select the complete contact form.
+
+const contactForm = document.querySelector(".contact-form");
+
+// Select all required fields inside the form.
+
+const requiredFields = contactForm.querySelectorAll("[required]");
+
+// Select the message textarea.
+
+const message = document.querySelector("#contact-message");
+
+// Select the character counter.
+
+const messageCount = document.querySelector("#message-count");
+
+// Select the successful validation message.
+
+const contactStatus = document.querySelector("#contact-status");
+
+/* ---------------------------------------------------------
+   2. UPDATE THE LIVE CHARACTER COUNTER
+   --------------------------------------------------------- */
+
+function updateMessageCount() {
+  messageCount.textContent = `${message.value.length} / ${message.maxLength}`;
+}
+
+/* ---------------------------------------------------------
+   3. DETERMINE THE ERROR MESSAGE FOR A FIELD
+   --------------------------------------------------------- */
+
+function getFieldError(field) {
+  // Remove surrounding whitespace.
+
+  const value = field.value.trim();
+
+  /* CHECK 1: EMPTY INPUT */
+
+  if (!value) {
+    return "This field is required.";
+  }
+
+  /* CHECK 2: INVALID EMAIL FORMAT */
+
+  if (field.validity.typeMismatch) {
+    return "Enter an email like alex@example.com.";
+  }
+
+  /* CHECK 3: MINIMUM LENGTH */
+
+  if (value.length < field.minLength) {
+    return `Enter at least ${field.minLength} characters, excluding spaces at the ends.`;
+  }
+
+  /* CHECK 4: MAXIMUM LENGTH */
+
+  if (field.value.length > field.maxLength) {
+    return `Use at most ${field.maxLength} characters.`;
+  }
+
+  // An empty string means there is no validation error.
+
+  return "";
+}
+
+/* ---------------------------------------------------------
+   4. VALIDATE A SINGLE FIELD
+   --------------------------------------------------------- */
+
+function validateField(field) {
+  // Determine whether the field contains an error.
+
+  const error = getFieldError(field);
+
+  // Locate the corresponding error message element.
+
+  const feedback = document.getElementById(`${field.id}-error`);
+
+  // Update the browser's custom validation state.
+
+  field.setCustomValidity(error);
+
+  // Update the visible error only when it has changed.
+
+  if (feedback.textContent !== error) {
+    feedback.textContent = error;
+  }
+
+  // Communicate the field's validity to assistive technology.
+
+  field.setAttribute("aria-invalid", String(Boolean(error)));
+
+  // Return true when valid and false when invalid.
+
+  return !error;
+}
+
+/* ---------------------------------------------------------
+   5. VALIDATE REQUIRED FIELDS DURING INTERACTION
+   --------------------------------------------------------- */
+
+requiredFields.forEach((field) => {
+  // Validate when the user leaves the field.
+
+  field.addEventListener("blur", () => {
+    validateField(field);
+  });
+
+  // Recheck an invalid field as the user corrects it.
+
+  field.addEventListener("input", () => {
+    if (field.getAttribute("aria-invalid") === "true") {
+      validateField(field);
+    }
+  });
+});
+
+/* ---------------------------------------------------------
+   6. LIVE CHARACTER COUNTER EVENT
+   --------------------------------------------------------- */
+
+message.addEventListener("input", updateMessageCount);
+
+/* ---------------------------------------------------------
+   7. CLEAR PREVIOUS COMPLETION FEEDBACK
+   --------------------------------------------------------- */
+
+contactForm.addEventListener("input", () => {
+  contactStatus.textContent = "";
+});
+
+/* ---------------------------------------------------------
+   8. HANDLE FORM SUBMISSION
+   --------------------------------------------------------- */
+
+contactForm.addEventListener("submit", (event) => {
+  // Prevent the browser's default form navigation.
+
+  event.preventDefault();
+
+  // Clear any previous completion message.
+
+  contactStatus.textContent = "";
+
+  // Remember the first invalid field.
+
+  let firstInvalid = null;
+
+  /* VALIDATE ALL REQUIRED FIELDS */
+
+  requiredFields.forEach((field) => {
+    if (!validateField(field) && !firstInvalid) {
+      firstInvalid = field;
+    }
+  });
+
+  /* HANDLE INVALID SUBMISSION */
+
+  if (firstInvalid) {
+    // Move keyboard focus to the first invalid field.
+
+    firstInvalid.focus();
+
+    // Stop the submission process.
+
+    return;
+  }
+
+  /* HANDLE SUCCESSFUL VALIDATION */
+
+  // Restore the original form values.
+
+  contactForm.reset();
+
+  // Remove previous validation attributes.
+
+  requiredFields.forEach((field) => {
+    field.removeAttribute("aria-invalid");
+  });
+
+  // Reset the character counter.
+
+  updateMessageCount();
+
+  // Display honest demo feedback.
+
+  contactStatus.textContent =
+    "Demo complete. Your entries passed validation. No message was sent.";
+});
+
+/* ---------------------------------------------------------
+   9. INITIALIZE THE FORM
+   --------------------------------------------------------- */
+
+// Display the initial character count.
+
+updateMessageCount();
+
+// Reveal the character counter.
+
+messageCount.hidden = false;
+
+// Use our custom validation interface after initialization.
+// Native validation remains available without JavaScript.
+
+contactForm.noValidate = true;
