@@ -1858,3 +1858,44 @@ a {
     display: inline;
   }
 }
+
+/* =========================================================
+   COMMIT 10: DYNAMIC PROJECT RENDERING
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   FALLBACK AND EMPTY STATE
+   --------------------------------------------------------- */
+
+.project-message {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.project-message a {
+  color: var(--accent);
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.project-message ul {
+  margin: 12px 0 0;
+  padding-inline-start: 20px;
+}
+
+/* ---------------------------------------------------------
+   PROJECT CATEGORY
+   --------------------------------------------------------- */
+
+.project-category {
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   DYNAMIC PROJECT COUNT
+   --------------------------------------------------------- */
+
+#project-count {
+  font-variant-numeric: tabular-nums;
+}

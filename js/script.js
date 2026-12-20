@@ -249,3 +249,251 @@ if (
     observer.observe(counter);
   });
 }
+
+/* =========================================================
+   COMMIT 10: DYNAMIC PROJECT RENDERING
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. PROJECT DATA
+   --------------------------------------------------------- */
+
+const projects = [
+  // PROJECT 1
+
+  {
+    id: "orbit",
+
+    title: "Orbit Analytics",
+
+    category: "Dashboard",
+
+    image: "assets/images/orbit.svg",
+
+    alt: "Orbit dashboard with summary metrics and a purple growth chart.",
+
+    description:
+      "A calmer home for the numbers that matter. A responsive analytics interface.",
+
+    technologies: ["HTML", "CSS Grid", "SVG"],
+
+    challenge: "Make dense information readable on small screens.",
+
+    approach:
+      "Reflow metric cards with Grid and use a scalable chart illustration.",
+
+    practice: "Grid tracks, responsive images, and clear content hierarchy.",
+
+    disclaimer: "Illustrative concept; no live analytics service.",
+  },
+
+  // PROJECT 2
+
+  {
+    id: "folio",
+
+    title: "Folio Studio",
+
+    category: "Portfolio",
+
+    image: "assets/images/folio.svg",
+
+    alt: "Folio portfolio with bold typography and a green geometric globe.",
+
+    description:
+      "A bold, minimal canvas for creative work. Designed to let the details speak.",
+
+    technologies: ["HTML", "Flexbox", "Typography"],
+
+    challenge: "Balance expressive typography with readability.",
+
+    approach: "Use fluid headings, generous spacing, and a restrained palette.",
+
+    practice: "clamp(), spacing, and reusable visual styles.",
+
+    disclaimer: "Illustrative concept; no external portfolio linked.",
+  },
+
+  // PROJECT 3
+
+  {
+    id: "taskflow",
+
+    title: "Taskflow",
+
+    category: "Productivity",
+
+    image: "assets/images/taskflow.svg",
+
+    alt: "Taskflow board with labeled To do, In progress, and Done columns.",
+
+    description:
+      "A little more focus, a little less friction. A clean workspace for everyday tasks.",
+
+    technologies: ["HTML", "CSS", "Responsive"],
+
+    challenge: "Communicate task status without relying on color alone.",
+
+    approach: "Pair color with named columns and readable task labels.",
+
+    practice: "Semantic structure, contrast, and flexible layouts.",
+
+    disclaimer: "Illustrative concept; no task editing or storage.",
+  },
+];
+
+/* ---------------------------------------------------------
+   2. SELECT HTML ELEMENTS
+   --------------------------------------------------------- */
+
+const projectGrid = document.querySelector("#project-grid");
+
+const projectCount = document.querySelector("#project-count");
+
+/* ---------------------------------------------------------
+   3. CREATE A REUSABLE PROJECT CARD
+
+   Only pass trusted, locally authored project data
+   into this HTML template.
+   --------------------------------------------------------- */
+
+function createProjectCard(project) {
+  // Extract properties from the project object.
+
+  const {
+    id,
+    title,
+    category,
+    image,
+    alt,
+    description,
+    technologies,
+    challenge,
+    approach,
+    practice,
+    disclaimer,
+  } = project;
+
+  /* -----------------------------------------------------
+       GENERATE TECHNOLOGY TAGS
+       ----------------------------------------------------- */
+
+  const tags = technologies.map((tech) => `<li>${tech}</li>`).join("");
+
+  /* -----------------------------------------------------
+       RETURN THE COMPLETE PROJECT CARD HTML
+       ----------------------------------------------------- */
+
+  return `
+        <article
+            class="panel project-card"
+            aria-labelledby="${id}-title"
+        >
+
+            <img
+                class="project-image"
+                src="${image}"
+                alt="${alt}"
+                width="640"
+                height="360"
+                loading="lazy"
+            >
+
+            <div class="project-body">
+
+                <p class="project-category">
+                    ${category}
+                </p>
+
+                <h3 id="${id}-title">
+                    ${title}
+                </h3>
+
+                <p class="project-description">
+                    ${description}
+                </p>
+
+                <ul
+                    class="project-tags"
+                    role="list"
+                    aria-label="${title} technologies"
+                >
+                    ${tags}
+                </ul>
+
+                <details class="project-details">
+
+                    <summary>
+                        About ${title}
+                    </summary>
+
+                    <div class="project-notes">
+
+                        <p>
+                            <strong>Challenge:</strong>
+                            ${challenge}
+                        </p>
+
+                        <p>
+                            <strong>Approach:</strong>
+                            ${approach}
+                        </p>
+
+                        <p>
+                            <strong>Practice:</strong>
+                            ${practice}
+                        </p>
+
+                        <p class="project-disclaimer">
+                            ${disclaimer}
+                        </p>
+
+                    </div>
+
+                </details>
+
+            </div>
+
+        </article>
+    `;
+}
+
+/* ---------------------------------------------------------
+   4. RENDER PROJECTS
+   --------------------------------------------------------- */
+
+function renderProjects(items) {
+  // Calculate the number of projects.
+
+  const count = items.length;
+
+  // Convert every project object into an HTML card.
+
+  const cards = items.map(createProjectCard).join("");
+
+  // Display the cards or an empty-state message.
+
+  projectGrid.innerHTML =
+    cards ||
+    `
+        <p class="panel project-message">
+            No matching projects.
+        </p>
+    `;
+
+  /* -----------------------------------------------------
+       UPDATE THE PROJECT COUNT
+       ----------------------------------------------------- */
+
+  const number = String(count).padStart(2, "0");
+
+  const noun = count === 1 ? "project" : "projects";
+
+  projectCount.textContent = `${number} illustrative ${noun}`;
+}
+
+/* ---------------------------------------------------------
+   5. INITIAL RENDER
+   --------------------------------------------------------- */
+
+renderProjects(projects);
