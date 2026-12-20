@@ -220,6 +220,10 @@
      COMMIT 10: DYNAMIC PROJECT RENDERING
      ===================================================== -->
 
+        <!-- =====================================================
+     COMMIT 11: SEARCHABLE AND FILTERABLE PROJECTS
+     ===================================================== -->
+
         <section
           id="projects"
           class="projects"
@@ -234,19 +238,48 @@
               <h2 id="projects-title">Built with purpose</h2>
             </div>
 
-            <!-- JavaScript updates the project count. -->
+            <!-- JavaScript dynamically updates the result count. -->
 
             <p id="project-count" class="section-meta" role="status"></p>
+          </div>
+
+          <!-- SEARCH AND CATEGORY FILTERS -->
+
+          <div id="project-tools" hidden>
+            <!-- SEARCH INPUT -->
+
+            <label for="project-search"> Search projects </label>
+
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Title, category or technology"
+              aria-controls="project-grid"
+            />
+
+            <!-- CATEGORY FILTER BUTTONS -->
+
+            <div class="filter-row">
+              <!-- JavaScript generates category buttons here. -->
+
+              <div
+                id="category-filters"
+                role="group"
+                aria-label="Project category"
+              ></div>
+
+              <!-- RESET SEARCH AND CATEGORY -->
+
+              <button id="clear-filters" type="button">Clear filters</button>
+            </div>
           </div>
 
           <!-- PROJECT GRID -->
 
           <div id="project-grid" class="project-grid">
             <!--
-      Fallback content remains available if JavaScript
+      Fallback content is available when JavaScript
       is disabled or fails to load.
-
-      JavaScript replaces this content with project cards.
     -->
 
             <div class="panel project-message">

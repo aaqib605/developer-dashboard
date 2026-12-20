@@ -492,8 +492,195 @@ function renderProjects(items) {
   projectCount.textContent = `${number} illustrative ${noun}`;
 }
 
+/* =========================================================
+   COMMIT 11: REAL-TIME PROJECT SEARCH AND FILTERING
+   ========================================================= */
+
 /* ---------------------------------------------------------
-   5. INITIAL RENDER
+   1. SELECT HTML ELEMENTS
    --------------------------------------------------------- */
 
-renderProjects(projects);
+const projectTools = document.querySelector("#project-tools");
+
+const projectSearch = document.querySelector("#project-search");
+
+const categoryFilters = document.querySelector("#category-filters");
+
+const clearFilters = document.querySelector("#clear-filters");
+
+/* ---------------------------------------------------------
+   2. APPLICATION STATE
+   --------------------------------------------------------- */
+
+// An empty category represents "All".
+
+let activeCategory = "";
+
+/* ---------------------------------------------------------
+   3. EXTRACT UNIQUE PROJECT CATEGORIES
+   --------------------------------------------------------- */
+
+const categories = new Set(projects.map((project) => project.category));
+
+/* ---------------------------------------------------------
+   4. CREATE CATEGORY BUTTONS
+   --------------------------------------------------------- */
+
+function addCategoryButton(category) {
+  // Create a new HTML button.
+
+  const button = document.createElement("button");
+
+  // Configure the button.
+
+  button.type = "button";
+
+  // Store the category in a custom HTML data attribute.
+
+  button.dataset.category = category;
+
+  // Display "All" when the category is empty.
+
+  button.textContent = category || "All";
+
+  // Add the button to the category container.
+
+  categoryFilters.append(button);
+}
+
+/* ---------------------------------------------------------
+   5. GENERATE ALL CATEGORY BUTTONS
+   --------------------------------------------------------- */
+
+// Create the default "All" button.
+
+addCategoryButton("");
+
+// Create a button for every unique category.
+
+categories.forEach(addCategoryButton);
+
+/* ---------------------------------------------------------
+   6. SEARCH AND FILTER PROJECTS
+   --------------------------------------------------------- */
+
+function updateProjects() {
+  // Read the search input.
+  // Remove unnecessary spaces.
+  // Convert the search query to lowercase.
+
+  const query = projectSearch.value.trim().toLowerCase();
+
+  // Create a new array containing matching projects.
+
+  const matches = projects.filter((project) => {
+    /* -------------------------------------------------
+           CHECK CATEGORY
+           ------------------------------------------------- */
+
+    const inCategory = !activeCategory || project.category === activeCategory;
+
+    /* -------------------------------------------------
+           COLLECT SEARCHABLE FIELDS
+           ------------------------------------------------- */
+
+    const fields = [project.title, project.category, ...project.technologies];
+
+    /* -------------------------------------------------
+           CHECK SEARCH QUERY
+           ------------------------------------------------- */
+
+    const inSearch = fields.some((field) =>
+      field.toLowerCase().includes(query),
+    );
+
+    /* -------------------------------------------------
+           BOTH CONDITIONS MUST BE SATISFIED
+           ------------------------------------------------- */
+
+    return inCategory && inSearch;
+  });
+
+  /* -----------------------------------------------------
+       UPDATE THE ACTIVE CATEGORY BUTTON
+       ----------------------------------------------------- */
+
+  categoryFilters.querySelectorAll("button").forEach((button) => {
+    const selected = button.dataset.category === activeCategory;
+
+    button.setAttribute("aria-pressed", String(selected));
+  });
+
+  /* -----------------------------------------------------
+       DISPLAY THE FILTERED PROJECTS
+       ----------------------------------------------------- */
+
+  renderProjects(matches);
+}
+
+/* ---------------------------------------------------------
+   7. REAL-TIME SEARCH EVENT
+   --------------------------------------------------------- */
+
+projectSearch.addEventListener("input", updateProjects);
+
+/* ---------------------------------------------------------
+   8. CATEGORY FILTER EVENT
+
+   Event delegation allows a single listener to handle
+   clicks on all the category buttons.
+   --------------------------------------------------------- */
+
+categoryFilters.addEventListener("click", (event) => {
+  // Find the category button that was clicked.
+
+  const button = event.target.closest("button[data-category]");
+
+  // Ignore clicks outside category buttons.
+
+  if (!button) {
+    return;
+  }
+
+  // Update application state.
+
+  activeCategory = button.dataset.category;
+
+  // Recalculate the results and update the interface.
+
+  updateProjects();
+});
+
+/* ---------------------------------------------------------
+   9. CLEAR SEARCH AND FILTERS
+   --------------------------------------------------------- */
+
+clearFilters.addEventListener("click", () => {
+  // Empty the search input.
+
+  projectSearch.value = "";
+
+  // Reset the category to "All".
+
+  activeCategory = "";
+
+  // Restore the original project collection.
+
+  updateProjects();
+
+  // Return keyboard focus to the search input.
+
+  projectSearch.focus();
+});
+
+/* ---------------------------------------------------------
+   10. INITIALIZE THE PROJECT FILTERS
+   --------------------------------------------------------- */
+
+// Display the appropriate initial projects.
+
+updateProjects();
+
+// Reveal the controls after successful initialization.
+
+projectTools.hidden = false;
